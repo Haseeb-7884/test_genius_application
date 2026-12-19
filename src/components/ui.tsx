@@ -6,6 +6,7 @@ import { Alert, Linking, Platform, Pressable, RefreshControl, ScrollView, StyleS
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icon';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Brand, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -82,9 +83,11 @@ export function Hero({ badge, title, subtitle, children, tab = true }: {
   badge?: string; title: string; subtitle?: string; children?: ReactNode; tab?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const t = useTheme();
   return (
-    <View style={[styles.hero, { paddingTop: (tab ? insets.top : 0) + Spacing.xxl }]}>
-      <View style={styles.heroGlow} pointerEvents="none" />
+    <View style={[styles.hero, { backgroundImage: t.hero, backgroundColor: t.heroBg, borderBottomColor: t.heroBorder, borderBottomWidth: t.dark ? 1 : 0, paddingTop: (tab ? insets.top : 0) + Spacing.xxl }]}>
+      <View style={[styles.heroGlow, { backgroundColor: t.heroGlow }]} pointerEvents="none" />
+      {tab && <ThemeToggle />}
       <Content style={{ alignItems: 'center' }}>
         {tab && <View style={{ marginBottom: Spacing.xl }}><Logo light /></View>}
         {badge && <View style={styles.heroBadge}><Text style={styles.heroBadgeText}>{badge}</Text></View>}
@@ -132,8 +135,10 @@ export function FeatureCard({ icon, title, text, tint = Brand.purple }: { icon: 
 }
 
 /** Tappable row used for links and contact options. */
-export function LinkRow({ icon, title, subtitle, onPress, tint = Brand.purple, external = false }: {
-  icon: IconName; title: string; subtitle?: string; onPress: () => void; tint?: string; external?: boolean;
+export function LinkRow({ icon, title, subtitle, onPress, tint = Brand.purple, external = false, whatsapp = false }: {
+  icon?: IconName; title: string; subtitle?: string; onPress: () => void; tint?: string; external?: boolean;
+  /** Official WhatsApp logo on WhatsApp green (same mark as the website). */
+  whatsapp?: boolean;
 }) {
   const t = useTheme();
   return (
@@ -141,7 +146,13 @@ export function LinkRow({ icon, title, subtitle, onPress, tint = Brand.purple, e
       onPress={onPress}
       android_ripple={{ color: 'rgba(124,58,237,0.12)' }}
       style={({ pressed }) => [styles.linkRow, { backgroundColor: t.card, borderColor: t.border, opacity: pressed && Platform.OS === 'ios' ? 0.7 : 1 }]}>
-      <View style={[styles.iconBox, { backgroundColor: t.chip }]}><Icon name={icon} size={20} color={tint} /></View>
+      {whatsapp ? (
+        <View style={[styles.iconBox, { backgroundColor: Brand.whatsapp }]}>
+          <Image source={require('@/assets/images/whatsapp.png')} style={{ width: 24, height: 24 }} contentFit="contain" accessibilityIgnoresInvertColors />
+        </View>
+      ) : (
+        <View style={[styles.iconBox, { backgroundColor: t.chip }]}><Icon name={icon ?? 'chevron'} size={20} color={tint} /></View>
+      )}
       <View style={{ flex: 1 }}>
         <Text style={[styles.cardTitle, { color: t.text, marginBottom: subtitle ? 2 : 0 }]}>{title}</Text>
         {subtitle && <Text style={[styles.cardText, { color: t.muted }]} numberOfLines={2}>{subtitle}</Text>}
@@ -205,7 +216,7 @@ export const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.xl },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   logoText: { fontWeight: '800', letterSpacing: -0.3 },
-  hero: { backgroundImage: Brand.heroGradient, backgroundColor: Brand.navy, paddingBottom: Spacing.xxxl + 4, overflow: 'hidden' },
+  hero: { paddingBottom: Spacing.xxxl + 4, overflow: 'hidden' },
   heroGlow: { position: 'absolute', top: -80, right: -60, width: 240, height: 240, borderRadius: 120, backgroundColor: 'rgba(255,255,255,0.08)' },
   heroBadge: { backgroundColor: 'rgba(255,255,255,0.15)', paddingHorizontal: 14, paddingVertical: 6, borderRadius: Radius.full, marginBottom: Spacing.lg },
   heroBadgeText: { color: '#ffffff', fontSize: 13, fontWeight: '600' },

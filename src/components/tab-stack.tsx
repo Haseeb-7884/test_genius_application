@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Brand } from '@/constants/theme';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { useTheme } from '@/hooks/use-theme';
 
 /**
@@ -16,11 +16,13 @@ export function TabStack({ root }: { root: string }) {
       screenOptions={{
         animation: 'slide_from_right',
         contentStyle: { backgroundColor: t.background },
-        headerStyle: { backgroundColor: Brand.navy },
+        headerStyle: { backgroundColor: t.headerBar },
         headerTintColor: '#ffffff',
         headerShadowVisible: false,
         headerTitle: '',
         headerBackButtonDisplayMode: 'minimal',
+        // Same light/dark switch at the top right of every page.
+        headerRight: () => <ThemeToggle inline />,
       }}>
       <Stack.Screen name={root} options={{ headerShown: false }} />
     </Stack>

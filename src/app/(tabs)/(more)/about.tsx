@@ -33,7 +33,7 @@ export default function AboutScreen() {
       {/* Founder */}
       <Content style={ui.section}>
         <SectionHead eyebrow="Leadership" title="Meet the Founder" />
-        <View style={{ borderRadius: 24, overflow: 'hidden', backgroundImage: Brand.heroGradient, backgroundColor: Brand.navy }}>
+        <View style={{ borderRadius: 24, overflow: 'hidden', backgroundImage: t.hero, backgroundColor: t.heroBg, borderWidth: t.dark ? 1 : 0, borderColor: t.heroBorder }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.lg, padding: Spacing.xl }}>
             <Image source={require('@/assets/images/founder.jpg')} style={{ width: 84, height: 84, borderRadius: 18 }} contentFit="cover" transition={150} />
             <View style={{ flex: 1 }}>
@@ -104,7 +104,7 @@ export default function AboutScreen() {
       </Content>
 
       <Content>
-        <View style={{ borderRadius: 24, padding: Spacing.xxl, backgroundImage: Brand.heroGradient, backgroundColor: Brand.navy, alignItems: 'center', gap: Spacing.sm }}>
+        <View style={{ borderRadius: 24, padding: Spacing.xxl, backgroundImage: t.hero, backgroundColor: t.heroBg, borderWidth: t.dark ? 1 : 0, borderColor: t.heroBorder, alignItems: 'center', gap: Spacing.sm }}>
           <Icon name="chat" size={26} color="#ffffff" />
           <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800', textAlign: 'center' }}>Found a mistake or have a suggestion?</Text>
           <Text style={{ color: '#e9d5ff', fontSize: 14, textAlign: 'center' }}>Tell us and we will review and fix it.</Text>

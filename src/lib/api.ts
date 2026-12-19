@@ -136,6 +136,20 @@ async function rpcQuestions(subjectId: string, limit: number, difficulty: Diffic
 }
 
 /**
+ * One difficulty level. The server sends at most 50 random rows per call, so a long session
+ * (e.g. 100 questions) is split into up to 3 calls sent together; duplicates are removed later.
+ */
+async function fetchLevel(subjectId: string, n: number, d: Difficulty | null): Promise<RpcRow[]> {
+  let need = Math.ceil(n * 1.3) + 2; // a few extra to cover duplicates
+  const sizes: number[] = [];
+  while (need > 0 && sizes.length < 3) { const k = Math.min(50, need); sizes.push(k); need -= k; }
+  const parts = await Promise.allSettled(sizes.map((k) => rpcQuestions(subjectId, k, d)));
+  const ok = parts.filter((r): r is PromiseFulfilledResult<RpcRow[]> => r.status === 'fulfilled');
+  if (!ok.length) throw (parts[0] as PromiseRejectedResult).reason;
+  return ok.flatMap((r) => (Array.isArray(r.value) ? r.value : []));
+}
+
+/**
  * A batch of questions for one subject. `difficulty` = only that level; otherwise a mix
  * (about 50% easy, 30% medium, 20% hard, like the website), shuffled together.
  */
@@ -147,7 +161,7 @@ export async function fetchQuestions(subjectId: string, count: number, difficult
 
   // Ask for a few extra so duplicates and question without options can be dropped.
   if (!subjectId) return [];
-  const settled = await Promise.allSettled(plan.map(([d, n]) => (n > 0 ? rpcQuestions(subjectId, Math.ceil(n * 1.3) + 2, d) : Promise.resolve([] as RpcRow[]))));
+  const settled = await Promise.allSettled(plan.map(([d, n]) => (n > 0 ? fetchLevel(subjectId, n, d) : Promise.resolve([] as RpcRow[]))));
   // One level failing on a weak connection still leaves a usable session; all failing is a network error.
   const failed = settled.filter((r) => r.status === 'rejected');
   if (failed.length === settled.length) throw (failed[0] as PromiseRejectedResult).reason;

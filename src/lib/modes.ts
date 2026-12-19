@@ -27,9 +27,15 @@ export const MODES: Record<Mode, ModeInfo> = {
 
 export const MODE_LIST: ModeInfo[] = [MODES.practice, MODES.drill, MODES.mock];
 
+// Session lengths the student can pick (plus a Custom value). Drill is always a short round.
+export const PRACTICE_SIZES = [10, 20, 30, 50] as const;
+export const MOCK_SIZES = [20, 30, 50, 100] as const;
 export const PRACTICE_COUNT = 20;
+export const MOCK_COUNT = 20;
+export const CUSTOM_MIN = 5;
+export const CUSTOM_MAX = 100; // keeps one session light for the phone and the server
+export const CUSTOM_STEP = 5;
 export const DRILL_COUNT = 10;
 export const DRILL_SECONDS = 30;
-export const MOCK_SIZES = [20, 50] as const;
 // Like most Pakistani screening tests: about one minute per question.
 export const MOCK_SECONDS_PER_QUESTION = 60;

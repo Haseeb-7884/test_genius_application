@@ -26,7 +26,7 @@ export default function ContactScreen() {
         <SectionHead title="Contact us" subtitle="Tap an option to open it on your phone." />
         <View style={ui.gap}>
           <LinkRow icon="mail" title="Email us" subtitle={`${CONTACT.email} · we reply within 24 hours`} onPress={() => openLink(`mailto:${CONTACT.email}`)} />
-          <LinkRow icon="chat" title="Chat on WhatsApp" subtitle={`${CONTACT.phone} · usually replies within minutes`} tint={Brand.whatsapp}
+          <LinkRow whatsapp title="Chat on WhatsApp" subtitle={`${CONTACT.phone} · usually replies within minutes`} tint={Brand.whatsapp}
             onPress={() => openLink(`https://wa.me/${CONTACT.whatsappNumber}?text=${WHATSAPP_TEXT}`)} external />
           <LinkRow icon="call" title="Call us" subtitle={`${CONTACT.phone} · Mon–Fri, 9am–6pm`} onPress={() => openLink(`tel:${CONTACT.phone.replace(/\s/g, '')}`)} />
         </View>
@@ -36,7 +36,7 @@ export default function ContactScreen() {
         <Content style={ui.section}>
           <SectionHead eyebrow="Official channels" title="Find TestGenius on social media" subtitle="Daily MCQs, exam updates and tips." />
           <View style={ui.gap}>
-            <LinkRow icon="campaign" title="WhatsApp Channel" subtitle="New MCQs and exam updates, first" tint={Brand.whatsapp} onPress={() => openLink(CONTACT.whatsappChannel)} external />
+            <LinkRow whatsapp title="WhatsApp Channel" subtitle="New MCQs and exam updates, first" tint={Brand.whatsapp} onPress={() => openLink(CONTACT.whatsappChannel)} external />
             <LinkRow icon="group" title="Facebook" subtitle="Follow our page" tint="#1877F2" onPress={() => openLink(CONTACT.facebook)} external />
             <LinkRow icon="public" title="Instagram" subtitle="@testgenius.pk" tint="#E1306C" onPress={() => openLink(CONTACT.instagram)} external />
           </View>

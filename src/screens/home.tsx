@@ -4,9 +4,10 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
-import { TILE } from '@/components/tile';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { TILE, categoryIcon, categoryTile } from '@/components/tile';
 import { ErrorState, Logo, Screen } from '@/components/ui';
-import { Brand, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { dataConfigured, fetchCatalog, formatCount, type Catalog } from '@/lib/api';
 import { DRILL_COUNT, MODE_LIST, type Mode } from '@/lib/modes';
@@ -41,14 +42,12 @@ export default function HomeScreen() {
   return (
     <Screen tab refreshing={refreshing} onRefresh={onRefresh}>
       {/* ── App header ─────────────────────────────────────────────── */}
-      <View style={[s.header, { paddingTop: insets.top + Spacing.md }]}>
-        <View style={s.headerGlow} pointerEvents="none" />
+      <View style={[s.header, { backgroundImage: t.hero, backgroundColor: t.heroBg, borderColor: t.heroBorder, borderWidth: t.dark ? 1 : 0, borderTopWidth: 0 }, { paddingTop: insets.top + HeaderTopGap }]}>
+        <View style={[s.headerGlow, { backgroundColor: t.heroGlow }]} pointerEvents="none" />
+        <ThemeToggle />
         <View style={s.wrap}>
           <View style={s.headerTop}>
             <Logo size={32} light />
-            <Pressable onPress={() => openSubjects()} hitSlop={8} style={s.roundBtn} accessibilityLabel="Find a subject">
-              <Icon name="search" size={20} color="#ffffff" />
-            </Pressable>
           </View>
           <Text style={s.greet}>Assalam-o-Alaikum</Text>
           <Text style={s.headline}>Ready to practice today?</Text>
@@ -128,11 +127,10 @@ export default function HomeScreen() {
         {loading
           ? [0, 1, 2].map((i) => <View key={i} style={[s.card, s.skeleton, { backgroundColor: t.card, borderColor: t.border }]} />)
           : (data?.categories || []).slice(0, 10).map((c, i) => {
-              const [icon, color] = TILE[(i + 3) % TILE.length];
               return (
                 <Pressable key={c.id} onPress={() => router.push({ pathname: '/category/[slug]', params: { slug: c.slug } })}
                   style={[s.card, { backgroundColor: t.card, borderColor: t.border }]} android_ripple={{ color: 'rgba(124,58,237,0.08)' }}>
-                  <View style={[s.tileIcon, { backgroundColor: color }]}><Icon name={icon} size={20} color="#ffffff" /></View>
+                  <View style={[s.tileIcon, categoryTile(i)]}><Icon name={categoryIcon(c.name)} size={20} color="#ffffff" /></View>
                   <Text style={[s.cardName, { color: t.text }]} numberOfLines={2}>{c.name}</Text>
                   <Text style={[s.meta, { color: t.muted }]}>{formatCount(c.total)} MCQs · {c.subjects.length} subjects</Text>
                 </Pressable>
@@ -152,8 +150,8 @@ export default function HomeScreen() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <View style={s.stat}>
-      <Text style={s.statValue}>{value}</Text>
-      <Text style={s.statLabel}>{label}</Text>
+      <Text style={s.statValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.2}>{value}</Text>
+      <Text style={s.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.2}>{label}</Text>
     </View>
   );
 }
@@ -171,11 +169,11 @@ function SectionTitle({ title, action, onAction }: { title: string; action?: str
 const s = StyleSheet.create({
   wrap: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.lg },
   header: {
-    backgroundImage: Brand.heroGradient, backgroundColor: Brand.navy, paddingBottom: Spacing.xxxl + Spacing.lg,
+    paddingBottom: Spacing.xxxl + Spacing.lg,
     borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: 'hidden',
   },
   headerGlow: { position: 'absolute', top: -70, right: -50, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.08)' },
-  headerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.lg },
+  headerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40, paddingRight: 48, marginBottom: Spacing.lg },
   roundBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
   greet: { color: '#ddd6fe', fontSize: 14, fontWeight: '600' },
   headline: { color: '#ffffff', fontSize: 24, fontWeight: '800', letterSpacing: -0.4, marginTop: 2 },

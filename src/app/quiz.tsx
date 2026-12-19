@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
 import { goBack } from '@/components/ui';
-import { Brand, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { fetchQuestions, type Difficulty, type Question } from '@/lib/api';
 import { DRILL_SECONDS, MOCK_SECONDS_PER_QUESTION, MODES, type Mode } from '@/lib/modes';
@@ -241,7 +241,7 @@ export default function QuizScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.background }}>
       {/* ── Top bar ─────────────────────────────────────────────── */}
-      <View style={[s.top, { paddingTop: insets.top + Spacing.sm, backgroundColor: t.card, borderColor: t.border }]}>
+      <View style={[s.top, { paddingTop: insets.top + Spacing.md, backgroundColor: t.card, borderColor: t.border }]}>
         <View style={s.topRow}>
           <Pressable onPress={confirmQuit} hitSlop={10} style={[s.iconBtn, { backgroundColor: t.chip }]} accessibilityLabel="Leave">
             <Icon name="close" size={20} color={t.text} />
@@ -479,7 +479,7 @@ function Result({ questions, answers, mode, elapsed, bestStreak, subjectName, on
   return (
     <View style={{ flex: 1, backgroundColor: t.background }}>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.xxxl }}>
-        <View style={[s.resultHead, { paddingTop: insets.top + Spacing.xl }]}>
+        <View style={[s.resultHead, { backgroundImage: t.hero, backgroundColor: t.heroBg, borderColor: t.heroBorder, borderWidth: t.dark ? 1 : 0, borderTopWidth: 0, paddingTop: insets.top + HeaderTopGap }]}>
           <Text style={s.resultSub}>{info.title} · {subjectName}</Text>
           <Animated.View style={[s.ring, { borderColor: tone, transform: [{ scale: pop }] }]}>
             <Text style={s.ringPct}>{pct}%</Text>
@@ -596,7 +596,7 @@ const s = StyleSheet.create({
   cell: { width: 46, height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 
   resultHead: {
-    backgroundImage: Brand.heroGradient, backgroundColor: Brand.navy, alignItems: 'center', gap: Spacing.md,
+    alignItems: 'center', gap: Spacing.md,
     paddingBottom: Spacing.xxl, borderBottomLeftRadius: 28, borderBottomRightRadius: 28,
   },
   resultSub: { color: '#ddd6fe', fontSize: 13, fontWeight: '700' },

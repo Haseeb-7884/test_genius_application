@@ -1,18 +1,27 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, Text, useColorScheme, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { enableFreeze } from 'react-native-screens';
 
 import { LaunchSplash } from '@/components/launch-splash';
-import { Brand, Colors } from '@/constants/theme';
+import { ThemePrefProvider } from '@/components/theme-provider';
+import { useTheme } from '@/hooks/use-theme';
+import { Brand } from '@/constants/theme';
 
 // Battery: screens that are not visible are frozen (they do not re-render in the background).
 enableFreeze(true);
 
 export default function RootLayout() {
-  const dark = useColorScheme() === 'dark';
-  const c = dark ? Colors.dark : Colors.light;
-  const base = dark ? DarkTheme : DefaultTheme;
+  return (
+    <ThemePrefProvider>
+      <AppShell />
+    </ThemePrefProvider>
+  );
+}
+
+function AppShell() {
+  const c = useTheme();
+  const base = c.dark ? DarkTheme : DefaultTheme;
   // Same background colour as the screens, so there is never a white flash between them.
   const theme = { ...base, colors: { ...base.colors, background: c.background, card: c.card, primary: Brand.purple } };
 
@@ -26,7 +35,7 @@ export default function RootLayout() {
             // Native platform transitions (run on the UI thread: smooth and battery-friendly).
             animation: 'slide_from_right',
             contentStyle: { backgroundColor: c.background },
-            headerStyle: { backgroundColor: Brand.navy },
+            headerStyle: { backgroundColor: c.headerBar },
             headerTintColor: '#ffffff',
             headerShadowVisible: false,
             headerTitle: '',
@@ -47,8 +56,8 @@ export default function RootLayout() {
  * instead of a red error or a closed app.
  */
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
-  const dark = useColorScheme() === 'dark';
-  const c = dark ? Colors.dark : Colors.light;
+  const c = useTheme();
+  const dark = c.dark;
   return (
     <View style={{ flex: 1, backgroundColor: c.background, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 10 }}>
       <StatusBar style={dark ? 'light' : 'dark'} />

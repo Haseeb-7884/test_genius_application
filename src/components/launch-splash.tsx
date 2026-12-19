@@ -3,7 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text } from 'react-native';
 
-import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 // Keep the native splash (logo on navy) up until this branded animation is on screen, so there is
 // no flash between them. In a real build the phone shows the native splash first; in Expo Go this
@@ -15,6 +15,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
  * (about 1.2 s in total). Native-driver animations only: smooth and no extra library.
  */
 export function LaunchSplash() {
+  const t = useTheme();
   const [done, setDone] = useState(false);
   const logo = useRef(new Animated.Value(0)).current;
   const text = useRef(new Animated.Value(0)).current;
@@ -32,21 +33,21 @@ export function LaunchSplash() {
 
   if (done) return null;
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, styles.wrap, { opacity: fade }]} pointerEvents="none">
+    <Animated.View style={[StyleSheet.absoluteFill, styles.wrap, { backgroundImage: t.hero, backgroundColor: t.heroBg, opacity: fade }]} pointerEvents="none">
       <Animated.View style={{ transform: [{ scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }], opacity: logo }}>
         <Image source={require('@/assets/images/logo.png')} style={styles.logo} contentFit="contain" />
       </Animated.View>
       <Animated.View style={{ alignItems: 'center', opacity: text, transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
         <Text style={styles.name}>TestGenius</Text>
-        <Text style={styles.tag}>Free MCQ practice for Pakistan</Text>
+        <Text style={styles.tag} maxFontSizeMultiplier={1.2}>Pakistan's Free MCQ Practice Platform</Text>
       </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { zIndex: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: Brand.navy, backgroundImage: Brand.heroGradient, gap: 18 },
+  wrap: { zIndex: 999, alignItems: 'center', justifyContent: 'center', gap: 18 },
   logo: { width: 96, height: 96 },
   name: { color: '#ffffff', fontSize: 28, fontWeight: '800', letterSpacing: -0.5 },
-  tag: { color: '#ddd6fe', fontSize: 14, marginTop: 4 },
+  tag: { color: '#ddd6fe', fontSize: 14.5, fontWeight: '600', letterSpacing: 0.2, marginTop: 6, textAlign: 'center', paddingHorizontal: 32 },
 });

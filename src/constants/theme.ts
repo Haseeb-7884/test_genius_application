@@ -24,6 +24,12 @@ export const Colors = {
     chip: '#f3e8ff',
     chipText: '#7c3aed',
     tabBar: '#ffffff',
+    // Header / hero areas: the website's navy → indigo → purple gradient.
+    hero: 'linear-gradient(135deg, #1e3a5f 0%, #2b2f77 55%, #7c3aed 100%)',
+    heroBg: '#1e3a5f',
+    heroGlow: 'rgba(255,255,255,0.08)',
+    heroBorder: 'transparent',
+    headerBar: '#1e3a5f',
   },
   dark: {
     text: '#ffffff',
@@ -34,13 +40,23 @@ export const Colors = {
     border: '#334155',
     chip: 'rgba(124,58,237,0.2)',
     chipText: '#c4b5fd',
-    tabBar: '#0b1120',
+    tabBar: '#0a0f1e',
+    // Dark mode follows the website's dark theme: near-black navy (#0a0f1e nav, #0f172a page)
+    // with only a soft purple tint, not the bright light-mode gradient.
+    hero: 'linear-gradient(160deg, #0a0f1e 0%, #111d35 65%, #1e1b4b 100%)',
+    heroBg: '#0a0f1e',
+    heroGlow: 'rgba(124,58,237,0.16)',
+    heroBorder: 'rgba(255,255,255,0.07)',
+    headerBar: '#0a0f1e',
   },
 } as const;
 
 export type ThemeColors = (typeof Colors)['light'] | (typeof Colors)['dark'];
 
 export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 } as const;
+// Breathing room between the status bar (safe area) and the first thing in every header.
+export const HeaderTopGap = 20;
+
 export const Radius = { sm: 10, md: 14, lg: 18, xl: 24, full: 999 } as const;
 
 // Content never stretches too wide on tablets / foldables.
