@@ -67,20 +67,20 @@ export default function HomeScreen() {
 
       <View style={s.wrap}>
         {/* ── Quick drill (overlaps the header, like an app) ──────────── */}
-        <Pressable onPress={quickDrill} disabled={!data} style={[s.quick, { backgroundColor: t.card, borderColor: t.border, opacity: data ? 1 : 0.7 }]}>
+        <Pressable onPress={quickDrill} disabled={!data} style={[s.quick, { backgroundColor: t.card, borderColor: t.border }]}>
           <View style={[s.quickIcon, { backgroundColor: 'rgba(234,88,12,0.12)' }]}><Icon name="fire" size={24} color="#ea580c" /></View>
           <View style={{ flex: 1 }}>
             <Text style={[s.quickTitle, { color: t.text }]}>Quick drill</Text>
             <Text style={[s.meta, { color: t.muted }]}>10 questions from a popular subject. Ready?</Text>
           </View>
-          <View style={s.playBtn}><Icon name="play" size={18} color="#ffffff" /></View>
+          <View style={[s.playBtn, !data && { opacity: 0.45 }]}><Icon name="play" size={18} color="#ffffff" /></View>
         </Pressable>
 
         {failed && !data && (
           <View style={[s.notice, { backgroundColor: t.card, borderColor: t.border }]}>
             {dataConfigured
               ? <ErrorState title="You seem to be offline" message="Subjects could not load. Check your internet and try again." onRetry={() => load(true)} />
-              : <Text style={{ color: t.body, fontSize: 13.5, textAlign: 'center' }}>Subjects appear once the database settings are added (.env.local).</Text>}
+              : <ErrorState title="Subjects are not available" message={__DEV__ ? 'Add the database settings to .env.local (and to EAS for builds).' : 'Please try again later or update the app.'} />}
           </View>
         )}
 
@@ -188,7 +188,7 @@ const s = StyleSheet.create({
   statValue: { color: '#ffffff', fontSize: 16, fontWeight: '800' },
   statLabel: { color: '#ddd6fe', fontSize: 11, marginTop: 1 },
   quick: {
-    flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginTop: -Spacing.xxxl,
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginTop: -Spacing.xxxl, zIndex: 2,
     borderRadius: Radius.xl, borderWidth: 1, padding: Spacing.lg, boxShadow: '0 6px 18px rgba(30,58,95,0.10)',
   },
   quickIcon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
