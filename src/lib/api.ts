@@ -19,8 +19,19 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Thrown when the phone could not reach the server (no signal, timeout, server down). */
 export class NetworkError extends Error {}
 
+// The last failure in plain words, shown in small text under error messages so a problem in a
+// build can be identified from a screenshot (e.g. a wrong app key vs. no internet).
+let lastProblem = '';
+export const lastConnectionProblem = () => lastProblem;
+function describe(status: number | null, msg: string) {
+  if (status === 401 || status === 403) return `Server refused the app key (HTTP ${status})`;
+  if (status) return `Server error (HTTP ${status})`;
+  if (/abort/i.test(msg)) return 'No answer from server (timeout)';
+  return `Network error: ${msg || 'no connection'}`;
+}
+
 async function rest<T>(path: string, init?: RequestInit): Promise<T> {
-  if (!URL || !KEY) throw new NetworkError('not configured');
+  if (!URL || !KEY) { lastProblem = 'App settings missing in this build'; throw new NetworkError('not configured'); }
   let last: unknown;
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     if (attempt) await wait(800 * 2 ** (attempt - 1));
@@ -35,9 +46,11 @@ async function rest<T>(path: string, init?: RequestInit): Promise<T> {
       // 4xx is a real answer (retrying will not help); 5xx / 429 are worth another try.
       if (res.ok) return (await res.json()) as T;
       last = new NetworkError(`HTTP ${res.status}`);
+      lastProblem = describe(res.status, '');
       if (res.status < 500 && res.status !== 429) break;
     } catch (e) {
       last = e instanceof NetworkError ? e : new NetworkError(e instanceof Error ? e.message : 'network');
+      lastProblem = describe(null, e instanceof Error ? e.message : '');
     } finally {
       clearTimeout(timer);
     }

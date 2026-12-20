@@ -10,7 +10,7 @@ import { useTabBarSpace } from '@/components/tab-stack';
 import { TILE, categoryIcon, categoryTile } from '@/components/tile';
 import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { fetchCatalog, formatCount, type Category } from '@/lib/api';
+import { fetchCatalog, formatCount, lastConnectionProblem, type Category } from '@/lib/api';
 
 export default function CategoryScreen() {
   const t = useTheme();
@@ -87,7 +87,7 @@ export default function CategoryScreen() {
         ListEmptyComponent={cat === undefined
           ? <ActivityIndicator color={Brand.purple} style={{ marginTop: Spacing.xxxl }} />
           : offline
-            ? <ErrorState title="You seem to be offline" onRetry={load} />
+            ? <ErrorState detail={lastConnectionProblem()} title="You seem to be offline" onRetry={load} />
             : cat === null
               ? <ErrorState title="Category not found" message="It may have been renamed. Find it again from the Subjects tab." icon="search" />
               : <View style={s.empty}><Icon name="search" size={30} color={t.muted} /><Text style={{ color: t.body, textAlign: 'center' }}>{`No subject found for "${query}".`}</Text></View>}

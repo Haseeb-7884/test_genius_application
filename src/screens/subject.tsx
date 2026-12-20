@@ -10,7 +10,7 @@ import { categoryIcon } from '@/components/tile';
 import { ErrorState, goBack } from '@/components/ui';
 import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { fetchCatalog, formatCount, type Difficulty, type Subject } from '@/lib/api';
+import { fetchCatalog, formatCount, lastConnectionProblem, type Difficulty, type Subject } from '@/lib/api';
 import {
   CUSTOM_MAX, CUSTOM_MIN, CUSTOM_STEP, DRILL_COUNT, DRILL_SECONDS, MOCK_COUNT, MOCK_SECONDS_PER_QUESTION, MOCK_SIZES,
   MODES, MODE_LIST, PRACTICE_COUNT, PRACTICE_SIZES, type Mode,
@@ -107,7 +107,7 @@ export default function SubjectScreen() {
         <ActivityIndicator color={Brand.purple} style={{ marginTop: Spacing.xxxl }} />
       ) : !subject ? (
         offline
-          ? <ErrorState title="You seem to be offline" onRetry={load} />
+          ? <ErrorState detail={lastConnectionProblem()} title="You seem to be offline" onRetry={load} />
           : <ErrorState title="Subject not found" message="It may have been renamed. Find it again from the Subjects tab." icon="search" />
       ) : (
         <>

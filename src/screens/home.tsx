@@ -9,7 +9,7 @@ import { TILE, categoryIcon, categoryTile } from '@/components/tile';
 import { ErrorState, Logo, Screen } from '@/components/ui';
 import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { dataConfigured, fetchCatalog, formatCount, type Catalog } from '@/lib/api';
+import { dataConfigured, fetchCatalog, lastConnectionProblem, formatCount, type Catalog } from '@/lib/api';
 import { DRILL_COUNT, MODE_LIST, type Mode } from '@/lib/modes';
 
 export default function HomeScreen() {
@@ -79,7 +79,7 @@ export default function HomeScreen() {
         {failed && !data && (
           <View style={[s.notice, { backgroundColor: t.card, borderColor: t.border }]}>
             {dataConfigured
-              ? <ErrorState title="You seem to be offline" message="Subjects could not load. Check your internet and try again." onRetry={() => load(true)} />
+              ? <ErrorState detail={lastConnectionProblem()} title="You seem to be offline" message="Subjects could not load. Check your internet and try again." onRetry={() => load(true)} />
               : <ErrorState title="Subjects are not available" message={__DEV__ ? 'Add the database settings to .env.local (and to EAS for builds).' : 'Please try again later or update the app.'} />}
           </View>
         )}

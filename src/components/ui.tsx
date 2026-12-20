@@ -179,8 +179,10 @@ export function Button({ label, onPress, variant = 'solid', icon }: {
 }
 
 /** Friendly message with a Try again button, used when data could not load. */
-export function ErrorState({ title = 'Could not load', message = 'Check your internet connection and try again.', onRetry, icon = 'refresh' }: {
+export function ErrorState({ title = 'Could not load', message = 'Check your internet connection and try again.', onRetry, icon = 'refresh', detail }: {
   title?: string; message?: string; onRetry?: () => void; icon?: IconName;
+  /** Small technical reason (e.g. "HTTP 401") so problems can be identified from a screenshot. */
+  detail?: string;
 }) {
   const t = useTheme();
   return (
@@ -188,6 +190,7 @@ export function ErrorState({ title = 'Could not load', message = 'Check your int
       <View style={[styles.iconBox, { backgroundColor: t.chip, width: 52, height: 52, borderRadius: 16 }]}><Icon name={icon} size={24} color={Brand.purple} /></View>
       <Text style={{ color: t.text, fontSize: 16, fontWeight: '800', textAlign: 'center' }}>{title}</Text>
       <Text style={{ color: t.muted, fontSize: 13.5, textAlign: 'center', lineHeight: 20 }}>{message}</Text>
+      {!!detail && <Text style={{ color: t.muted, fontSize: 11, textAlign: 'center', opacity: 0.8 }}>{detail}</Text>}
       {onRetry && (
         <Pressable onPress={onRetry} style={{ marginTop: Spacing.sm, backgroundColor: Brand.purple, borderRadius: Radius.full, paddingHorizontal: Spacing.xl, height: 42, justifyContent: 'center' }}
           accessibilityRole="button">

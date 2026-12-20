@@ -8,7 +8,7 @@ import { ErrorState } from '@/components/ui';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Brand, MaxContentWidth, Radius, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { dataConfigured, fetchCatalog, formatCount, type Catalog, type Category, type Subject } from '@/lib/api';
+import { dataConfigured, fetchCatalog, lastConnectionProblem, formatCount, type Catalog, type Category, type Subject } from '@/lib/api';
 import { MODES, MODE_LIST, type Mode } from '@/lib/modes';
 import { TILE, categoryIcon, categoryTile } from '@/components/tile';
 
@@ -115,7 +115,7 @@ export default function SubjectsScreen() {
         ListEmptyComponent={
           !data && !failed ? <ActivityIndicator color={Brand.purple} style={{ marginTop: Spacing.xxxl }} />
             : failed
-              ? <ErrorState title="You seem to be offline" message="Subjects could not load. Check your internet and try again." onRetry={() => load(true)} />
+              ? <ErrorState detail={lastConnectionProblem()} title="You seem to be offline" message="Subjects could not load. Check your internet and try again." onRetry={() => load(true)} />
               : <View style={s.empty}>
                   <Icon name="search" size={30} color={t.muted} />
                   <Text style={{ color: t.body, textAlign: 'center' }}>{`No subject found for "${query}".`}</Text>
