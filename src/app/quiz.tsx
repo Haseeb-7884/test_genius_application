@@ -1,8 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Animated, AppState, BackHandler, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View,
+  ActivityIndicator, Alert, Animated, AppState, BackHandler, Easing, Modal, ScrollView, StyleSheet, Text, View,
 } from 'react-native';
+import { Pressable } from '@/components/pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
@@ -161,9 +162,9 @@ export default function QuizScreen() {
   // ── Leaving mid-way asks first ───────────────────────────────────────
   const confirmQuit = useCallback(() => {
     if (phase !== 'quiz') { goBack(); return true; }
-    Alert.alert('Leave this session?', 'Your progress in this session will be lost.', [
+    Alert.alert('Leave this test?', 'Your progress will not be saved. Next time you will get a new set of questions with the options in a new order.', [
       { text: 'Stay', style: 'cancel' },
-      { text: 'Leave', style: 'destructive', onPress: goBack },
+      { text: 'Leave anyway', style: 'destructive', onPress: goBack },
     ]);
     return true;
   }, [phase]);

@@ -14,7 +14,7 @@ export function TabStack({ root }: { root: string }) {
   return (
     <Stack
       screenOptions={{
-        animation: 'slide_from_right',
+        animation: 'ios_from_right',
         contentStyle: { backgroundColor: t.background },
         headerStyle: { backgroundColor: t.headerBar },
         headerTintColor: '#ffffff',

@@ -28,6 +28,8 @@ const ICONS = {
   flag: ['flag', 'flag'],
   support: ['questionmark.bubble', 'support_agent'],
   heart: ['heart', 'favorite'],
+  volume: ['speaker.wave.2', 'volume_up'],
+  volumeOff: ['speaker.slash', 'volume_off'],
   phone: ['iphone', 'phone_android'],
   chevron: ['chevron.right', 'chevron_right'],
   external: ['arrow.up.right.square', 'open_in_new'],

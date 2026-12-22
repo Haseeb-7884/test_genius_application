@@ -139,6 +139,14 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+// Options come in a new random order every time. "All of the above", "Both A and B", "None of these"
+// and similar stay at the end (in their own order), because they only make sense there.
+const FIXED_LAST = /\b(all|none|both|neither)\b.*\b(above|these|them|of the|and|nor)\b|^\s*(all|none|both|neither)\b/i;
+function shuffleOptions(opts: Option[]): Option[] {
+  const tail = opts.filter((o) => FIXED_LAST.test(o.text));
+  return [...shuffle(opts.filter((o) => !FIXED_LAST.test(o.text))), ...tail];
+}
+
 type RpcRow = { id: string; question_text: string; explanation: string | null; difficulty: string | null; options: unknown };
 
 async function rpcQuestions(subjectId: string, limit: number, difficulty: Difficulty | null): Promise<RpcRow[]> {
@@ -194,7 +202,7 @@ export async function fetchQuestions(subjectId: string, count: number, difficult
       const q: Question = {
         id: r.id, text: cleanText(r.question_text), explanation: r.explanation?.trim() || null,
         difficulty: (['easy', 'medium', 'hard'].includes(r.difficulty || '') ? r.difficulty : null) as Difficulty | null,
-        options: opts.map((o) => ({ id: o.id, text: o.option_text, correct: !!o.is_correct })),
+        options: shuffleOptions(opts.map((o) => ({ id: o.id, text: o.option_text, correct: !!o.is_correct }))),
       };
       if (taken < target) { picked.push(q); taken++; } else spare.push(q);
     }

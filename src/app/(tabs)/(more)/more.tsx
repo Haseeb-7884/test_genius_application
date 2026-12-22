@@ -1,14 +1,16 @@
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LinkRow, Screen, openLink } from '@/components/ui';
-import { CONTACT, MaxContentWidth, Radius, SITE_URL, Spacing, HeaderTopGap } from '@/constants/theme';
+import { Brand, CONTACT, MaxContentWidth, Radius, SITE_URL, Spacing, HeaderTopGap } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { isTapSoundOn, onTapSoundChange, playTap, setTapSound } from '@/lib/tap-sound';
 
 export default function MoreScreen() {
   const t = useTheme();
@@ -38,6 +40,9 @@ export default function MoreScreen() {
       </View>
 
       <View style={s.body}>
+        <Text style={[s.label, { color: t.muted }]}>SETTINGS</Text>
+        <View style={s.group}><SoundRow /></View>
+
         <Text style={[s.label, { color: t.muted }]}>ABOUT & HELP</Text>
         <View style={s.group}>
           <LinkRow icon="info" title="About us" subtitle="Who we are and how the app works" onPress={() => router.push('/about')} />
@@ -64,7 +69,27 @@ export default function MoreScreen() {
   );
 }
 
+// Tap sound on/off (saved on the phone). Turning it on plays one tap so the student hears it.
+function SoundRow() {
+  const t = useTheme();
+  const [on, setOn] = useState(isTapSoundOn());
+  useEffect(() => onTapSoundChange(setOn), []);
+  const toggle = (v: boolean) => { setTapSound(v); if (v) playTap(); };
+  return (
+    <View style={[s.soundRow, { backgroundColor: t.card, borderColor: t.border }]}>
+      <View style={[s.soundIcon, { backgroundColor: t.chip }]}><Icon name={on ? 'volume' : 'volumeOff'} size={20} color={Brand.purple} /></View>
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: t.text, fontSize: 15, fontWeight: '700', marginBottom: 2 }}>Tap sound</Text>
+        <Text style={{ color: t.muted, fontSize: 13.5, lineHeight: 20 }} numberOfLines={2}>Soft click when you press a button</Text>
+      </View>
+      <Switch value={on} onValueChange={toggle} trackColor={{ true: Brand.purple, false: t.border }} thumbColor="#ffffff" accessibilityLabel="Tap sound" />
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
+  soundRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, borderRadius: Radius.lg, borderWidth: 1, padding: Spacing.md },
+  soundIcon: { width: 40, height: 40, borderRadius: Radius.sm, alignItems: 'center', justifyContent: 'center' },
   header: { paddingBottom: Spacing.xl, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden' },
   glow: { position: 'absolute', top: -80, right: -60, width: 240, height: 240, borderRadius: 120 },
   wrap: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.lg },

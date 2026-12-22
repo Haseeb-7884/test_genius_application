@@ -1,15 +1,19 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { Pressable } from '@/components/pressable';
 import { enableFreeze } from 'react-native-screens';
 
 import { LaunchSplash } from '@/components/launch-splash';
 import { ThemePrefProvider } from '@/components/theme-provider';
 import { useTheme } from '@/hooks/use-theme';
 import { Brand } from '@/constants/theme';
+import { initTapSound } from '@/lib/tap-sound';
 
 // Battery: screens that are not visible are frozen (they do not re-render in the background).
 enableFreeze(true);
+// Saved tap-sound choice + one small player, ready before the first press.
+initTapSound();
 
 export default function RootLayout() {
   return (
@@ -32,8 +36,8 @@ function AppShell() {
         <StatusBar style="light" />
         <Stack
           screenOptions={{
-            // Native platform transitions (run on the UI thread: smooth and battery-friendly).
-            animation: 'slide_from_right',
+            // Native transitions on the UI thread: iOS-style slide with a soft parallax on both platforms.
+            animation: 'ios_from_right',
             contentStyle: { backgroundColor: c.background },
             headerStyle: { backgroundColor: c.headerBar },
             headerTintColor: '#ffffff',

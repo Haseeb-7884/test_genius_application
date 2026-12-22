@@ -1,5 +1,6 @@
 import { Stack, router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { Pressable } from '@/components/pressable';
 
 import { Icon } from '@/components/icon';
 import { Brand, Radius, Spacing } from '@/constants/theme';
